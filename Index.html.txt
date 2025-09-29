@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación Word 365</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #003366;
+    }
+    .question {
+      margin: 20px 0;
+      font-size: 18px;
+    }
+    .options label {
+      display: block;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #eef3f9;
+    }
+    .options input {
+      margin-right: 10px;
+    }
+    button {
+      background: #003366;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #0055a5;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Evaluación: Entorno de Word 365</h1>
+    <form id="quizForm">
+      <div class="question">
+        1. ¿Qué muestra la barra de título en Word 365?
+        <div class="options">
+          <label><input type="radio" name="q1" value="a"> El idioma del documento</label>
+          <label><input type="radio" name="q1" value="b"> El nombre del documento</label>
+          <label><input type="radio" name="q1" value="c"> Los márgenes del documento</label>
+        </div>
+      </div>
+
+      <div class="question">
+        2. ¿Dónde se encuentran las pestañas como Inicio, Insertar y Diseño?
+        <div class="options">
+          <label><input type="radio" name="q2" value="a"> En la barra de estado</label>
+          <label><input type="radio" name="q2" value="b"> En la cinta de opciones</label>
+          <label><input type="radio" name="q2" value="c"> En el panel de navegación</label>
+        </div>
+      </div>
+
+      <div class="question">
+        3. ¿Cuál de estos elementos se encuentra en la barra de estado?
+        <div class="options">
+          <label><input type="radio" name="q3" value="a"> Número de página</label>
+          <label><input type="radio" name="q3" value="b"> Botón Guardar</label>
+          <label><input type="radio" name="q3" value="c"> Pestaña Revisar</label>
+        </div>
+      </div>
+
+      <div class="question">
+        4. ¿Qué permite la función de "Reglas" en Word 365?
+        <div class="options">
+          <label><input type="radio" name="q4" value="a"> Ajustar márgenes y sangrías</label>
+          <label><input type="radio" name="q4" value="b"> Corregir errores ortográficos</label>
+          <label><input type="radio" name="q4" value="c"> Insertar imágenes</label>
+        </div>
+      </div>
+
+      <div class="question">
+        5. ¿Qué ventaja principal ofrece Word 365 frente a versiones anteriores?
+        <div class="options">
+          <label><input type="radio" name="q5" value="a"> Trabajar sin necesidad de internet</label>
+          <label><input type="radio" name="q5" value="b"> Colaboración en línea en tiempo real</label>
+          <label><input type="radio" name="q5" value="c"> No necesita instalación</label>
+        </div>
+      </div>
+
+      <button type="button" onclick="checkAnswers()">Enviar respuestas</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      let correct = 0;
+      const answers = {q1:"b", q2:"b", q3:"a", q4:"a", q5:"b"};
+
+      for (let q in answers) {
+        let selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) {
+          correct++;
+        }
+      }
+
+      document.getElementById("result").innerText =
+        "Tu puntuación: " + correct + " de " + Object.keys(answers).length;
+    }
+  </script>
+</body>
+</html>
